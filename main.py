@@ -47,14 +47,22 @@ LINE = (
 )
 
 
+def validate_line(line: str) -> None:
+    """Raise if the review line falls outside the 1-200 character limit."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError(
+            f"review line must be 1-200 characters, got {len(line)}: {line!r}"
+        )
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, f"line must be 1-200 chars, got {len(LINE)}"
+    validate_line(LINE)
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
     print(LINE)
-    print(f"({len(LINE)} characters)")
+    print(f"({len(LINE)} characters, {len(LINE.split())} words)")
 
 
 if __name__ == "__main__":
